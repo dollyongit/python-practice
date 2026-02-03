@@ -1,60 +1,54 @@
-from turtle import Turtle,Screen
-from paddles import Paddles
-from ball import Ball
-from scoreboard import Scoreboard
-import time
+# import colorgram
+# colors=colorgram.extract('image.jpg',20)
+# c=[]
+# for i in colors:
+#     r=i.rgb.r
+#     b=i.rgb.b
+#     g=i.rgb.g
+#     new_color=(r,g,b)
+#     c.append(new_color)
+# print(c)
+from turtle import Screen
+
+colours=[(249, 228, 17), (213, 13, 9), (198, 12, 35), (231, 228, 5), (197, 69, 20), (33, 90, 188), (43, 212, 71), (234, 148, 40), (33, 30, 152), (16, 22, 55), (66, 9, 49), (244, 39, 149), (65, 202, 229), (14, 205, 222), (63, 21, 10), (224, 19, 111)]
+import turtle
+import random
+tim=turtle.Turtle()
+turtle.colormode(255)
+#20 size circle
+#50 paces diff
+#10x10
+tim.speed("fastest")
+y=-200
+for i in range(10):
+    x=-100
+    tim.penup()
+    tim.goto(x,y)
+    tim.pendown()
+    for _ in range(10):
+        tim.color(random.choice(colours))
+        tim.dot(20)
+        tim.penup()
+        tim.forward(50)
+        tim.pendown()
+    y+=50
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 screen=Screen()
-screen.setup(height=600,width=800)
-screen.bgcolor("black")
-screen.title("Pong Game")
-screen.tracer(0)
-paddle1=Paddles((350,0))
-paddle2=Paddles((-350,0))
-ball=Ball()
-score1=Scoreboard((100,200))
-score2=Scoreboard((-100,200))
-screen.listen()
-screen.onkeypress(fun=paddle1.up,key="Up")
-screen.onkeypress(fun=paddle1.down,key="Down")
-screen.onkeypress(fun=paddle2.up,key="w")
-screen.onkeypress(fun=paddle2.down,key="s")
-game_on=True
-while game_on:
-    time.sleep(ball.move_speed)
-    screen.update()
-    ball.move()
-    if ball.ycor()>280 or ball.ycor()<-280:
-        ball.bounce_y()
-    #collision with  paddle
-    if paddle1.distance(ball)<50 and ball.xcor()>320 :
-        ball.bounce_x()
-    if ball.xcor()>380 :
-        ball.refresh()
-        score2.score_update()
-    if ball.xcor() < -380:
-        ball.refresh()
-        score1.score_update()
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 screen.exitonclick()
